@@ -17,8 +17,8 @@ from unittest.mock import patch
 
 import pandas as pd
 import pytest
-import yaml
 from botocore.exceptions import ClientError
+from cfn_yaml import load_cfn_template
 from mcp.types import CallToolResult, ListToolsResult
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,7 +140,7 @@ def test_fixture_matches_canonical_lambda_and_gateway_schema_without_import_side
 
     fixture = gateway.support_fixture()
     template_path = ROOT / "03-developer-journey/prerequisite/infrastructure.yaml"
-    template = yaml.load(template_path.read_text(), Loader=yaml.BaseLoader)
+    template = load_cfn_template(template_path)
     setup = template["Resources"]["LambdaCodeSetupFunction"]["Properties"]["Code"]["ZipFile"]
     support_write = next(
         node for node in ast.walk(ast.parse(setup))

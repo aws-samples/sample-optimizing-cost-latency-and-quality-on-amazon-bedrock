@@ -396,13 +396,10 @@ def test_other_rerank_errors_propagate_without_becoming_unavailable(code, messag
 
 
 def test_workshop_filter_selects_warranty_from_actual_provisioned_documents():
-    import yaml
+    from cfn_yaml import load_cfn_template
 
     # Parse the fixture literal, never execute its provisioning handler.
-    template = yaml.load(
-        (ROOT / "03-developer-journey/prerequisite/infrastructure.yaml").read_text(),
-        Loader=yaml.BaseLoader,
-    )
+    template = load_cfn_template(ROOT / "03-developer-journey/prerequisite/infrastructure.yaml")
     code = template["Resources"]["KnowledgeBaseDocumentFunction"]["Properties"]["Code"]["ZipFile"]
     assignment = next(
         node for node in ast.parse(code).body
