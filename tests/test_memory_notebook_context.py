@@ -491,12 +491,9 @@ def test_required_memory_cells_store_and_recall_without_a_run_flag(memory):
 
 
 def test_default_settings_discover_namespace_from_workshop_resource(memory):
-    import yaml
+    from cfn_yaml import load_cfn_template
 
-    template = yaml.load(
-        (NOTEBOOK.parents[1] / "03-developer-journey/prerequisite/infrastructure.yaml").read_text(),
-        Loader=yaml.BaseLoader,
-    )
+    template = load_cfn_template(NOTEBOOK.parents[1] / "03-developer-journey/prerequisite/infrastructure.yaml")
     configured = template["Resources"]["PlaybookMemory"]["Properties"]["MemoryStrategies"][0][
         "SemanticMemoryStrategy"
     ]["Namespaces"]
